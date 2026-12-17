@@ -170,6 +170,23 @@ Accéder à l'URL configurée sur Dokploy pour Adminer.
 
 ---
 
+## Corriger une base déjà déployée (migrations)
+
+Les scripts de `postgres/init/` ne s'exécutent qu'au **premier** démarrage (volume vide).
+Pour appliquer les corrections sur une base existante, lancer une fois, dans l'ordre :
+
+```bash
+docker-compose exec -T postgres psql -U distrisen_admin -d distrisen_db < postgres/migrations/001_corrections_rapport_incoherences.sql
+docker-compose exec -T postgres psql -U distrisen_admin -d distrisen_db < postgres/migrations/002_corrections_complementaires.sql
+```
+
+Chaque script affiche des contrôles en fin d'exécution : toutes les valeurs doivent être à 0.
+
+Taux de change (`api/taux_change.json`) : EUR à la parité fixe 655,957 XOF ; USD et GBP
+dérivés des moyennes mensuelles BCE ; MAD, NGN et GHS des moyennes mensuelles FMI (via l'USD).
+
+---
+
 ## Commandes utiles
 
 ```bash
